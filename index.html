@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>B! Messenger 2005</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Verdana,Arial,sans-serif}body{margin:0;background:#fffbea;color:#222}
+.header{background:linear-gradient(#b400e6,#5e007a);color:#fff;padding:14px;display:flex;gap:12px;align-items:center}
+.logo{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9a8,#ffd91a 55%,#e6a800);border:2px solid #b97d00;display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+.logo b{color:#6a0099;font-style:italic;font-size:30px;text-shadow:1px 1px #fff}
+.logo:before,.logo:after{content:"";position:absolute;top:18px;width:6px;height:9px;background:#333;border-radius:50%}
+.logo:before{left:18px}.logo:after{right:18px}
+.card{margin:18px;background:#fffdf0;border:1px solid #c9b8d6;border-radius:10px;padding:20px;box-shadow:0 2px 8px #0002}
+.big{width:110px;height:110px;margin:auto}.big b{font-size:52px}.big:before,.big:after{top:32px}.big:before{left:32px}.big:after{right:32px}
+label{font-weight:bold;font-size:14px}input{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #888;border-radius:4px;font-size:16px}
+.btn{width:100%;padding:14px;border:0;border-radius:8px;background:linear-gradient(#d24dff,#6a0099);color:#fff;font-size:19px;font-weight:bold}
+a{color:#00c}.hidden{display:none}.friend{padding:13px;border-bottom:1px dotted #999;display:flex;gap:10px;align-items:center;background:#fff}
+.dot{width:12px;height:12px;border-radius:50%;background:#2ecc40}.away{background:#f1c40f}.busy{background:#e74c3c}.off{background:#aaa}
+#msgs{height:55vh;overflow:auto;background:#fff;padding:12px;border:1px solid #bbb;margin:12px}
+.me{color:#00a}.them{color:#c00}.buzz{color:red;font-weight:bold;text-align:center;font-size:22px}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(6px,-4px)}75%{transform:translate(-6px,4px)}}
+.shaking{animation:shake .12s 8}
+.row{display:flex;gap:8px;padding:0 12px}.row input{margin:0}.row button{padding:0 18px}
+</style></head><body>
+<div class="header"><div class="logo"><b>B!</b></div><div><h2 style="margin:0">B! MESSENGER</h2><small>Sign in to buzz with friends!</small></div></div>
+
+<section id="login" class="card">
+<div class="logo big"><b>B!</b></div><br>
+<label>Buzz ID:</label><input id="uid" autocomplete="username">
+<label>Password:</label><input id="pass" type="password">
+<label><input type="checkbox" checked style="width:auto"> Remember my ID</label><br>
+<label><input type="checkbox" id="invisible" style="width:auto"> Sign in as invisible</label><br><br>
+<button class="btn" onclick="signIn()">Sign In</button>
+<p style="text-align:right"><a href="#" onclick="alert('Password recovery needs the online server setup in README')">Forgot your password?</a></p>
+<hr><p style="text-align:center">Don't have a Buzz ID?<br><a href="#" onclick="show('signup')">Get a new Buzz ID...</a></p>
+</section>
+
+<section id="signup" class="card hidden">
+<h3>Get a new Buzz ID</h3>
+<label>Buzz ID:</label><input id="newId">
+<label>Display name:</label><input id="newName">
+<label>Password:</label><input id="newPass" type="password">
+<button class="btn" onclick="signUp()">Create My Buzz ID</button>
+<p><a href="#" onclick="show('login')">Back to Sign In</a></p>
+</section>
+
+<section id="friends" class="hidden">
+<div class="card"><b id="meName"></b><br><small id="meStatus"></small><br><br>
+<select id="status" onchange="setStatus()"><option>Available</option><option>Busy</option><option>Be Right Back</option><option>Away</option><option>Invisible</option></select>
+<input id="statusMsg" placeholder="Status message..." onchange="setStatus()"></div>
+<div id="list"></div>
+</section>
+
+<section id="chat" class="hidden">
+<div class="card"><button onclick="show('friends')">◀ Friends</button> <b id="chatName"></b></div>
+<div id="msgs"></div>
+<div class="row"><button onclick="buzz()">BUZZ!!</button><input id="text" placeholder="Type a message..."><button onclick="send()">Send</button></div>
+</section>
+
+<script>
+let me='',current='';
+const contacts=[['Ahmed_2005','Available','dot'],['Sara_Love','Busy','dot busy'],['Mido_Cool','Be Right Back','dot away'],['Nour_Star','Offline','dot off']];
+function show(id){['login','signup','friends','chat'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function enter(id){me=id;document.getElementById('meName').textContent=id;setStatus();render();show('friends')}
+function signIn(){let id=uid.value.trim();if(!id||!pass.value)return alert('Enter Buzz ID and Password');localStorage.buzzId=id;enter(id)}
+function signUp(){if(!newId.value.trim()||!newPass.value)return alert('Fill Buzz ID and Password');enter(newId.value.trim())}
+function setStatus(){let s=invisible.checked?'Invisible':status.value;meStatus.textContent=s+(statusMsg.value?' - '+statusMsg.value:'')}
+function render(){list.innerHTML='<div class="friend"><b>Friends</b></div>'+contacts.map(c=>`<div class="friend" onclick="openChat('${c[0]}')"><span class="${c[2]}"></span><div><b>${c[0]}</b><br><i>${c[1]}</i></div></div>`).join('')}
+function openChat(n){current=n;chatName.textContent=n;msgs.innerHTML=`<p><span class="them">${n}:</span> Hey! 😄</p>`;show('chat')}
+function send(){if(!text.value)return;msgs.innerHTML+=`<p><span class="me">${me}:</span> ${text.value}</p>`;text.value='';setTimeout(()=>msgs.innerHTML+=`<p><span class="them">${current}:</span> 😂😂</p>`,800)}
+function buzz(){document.body.classList.add('shaking');msgs.innerHTML+='<p class="buzz">BUZZ!!!</p>';if(navigator.vibrate)navigator.vibrate(300);setTimeout(()=>document.body.classList.remove('shaking'),1000)}
+uid.value=localStorage.buzzId||'';
+</script></body></html>

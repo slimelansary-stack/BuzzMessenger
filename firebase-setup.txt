@@ -1,0 +1,6 @@
+لربط الشات الحقيقي:
+1) firebase.google.com > Create project > BuzzMessenger
+2) فعّل Authentication > Email/Password (هنستخدم BuzzID@buzz.app داخليا، المستخدم يشوف Buzz ID بس)
+3) فعّل Firestore Database
+4) Collections: users, friends, messages, statuses
+5) ابعتلي firebaseConfig اللي هيطلعلك وأنا أربطهولك في الكود على طول.
