@@ -1,0 +1,26 @@
+workflows:
+  android:
+    name: Buzz Messenger Android
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      node: 20
+      java: 17
+    scripts:
+      - name: Install Cordova
+        script: npm install -g cordova
+      - name: Create app
+        script: |
+          cordova create app com.buzz.messenger "Buzz Messenger"
+          cp buzz-connect.html app/www/index.html
+          cp icon.png app/icon.png
+          cd app
+          python3 -c "import pathlib; p=pathlib.Path('config.xml'); s=p.read_text(); s=s.replace('</widget>', '<icon src=\"icon.png\" /></widget>'); p.write_text(s)"
+          cordova platform add android
+          python3 -c "import pathlib; p=pathlib.Path('platforms/android/app/src/main/AndroidManifest.xml'); s=p.read_text(); perms='<uses-permission android:name=\"android.permission.CAMERA\" /><uses-permission android:name=\"android.permission.RECORD_AUDIO\" /><uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\" />'; s=s.replace('</manifest>', perms+'</manifest>') if 'CAMERA' not in s else s; p.write_text(s)"
+      - name: Build APK
+        script: |
+          cd app
+          cordova build android --debug
+    artifacts:
+      - app/platforms/android/app/build/outputs/**/*.apk
