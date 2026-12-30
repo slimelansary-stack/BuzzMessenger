@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="light only"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buzz Messenger</title><style>
+html{color-scheme:light only}*{forced-color-adjust:none;box-sizing:border-box;font-family:Tahoma,Verdana,Arial,sans-serif}body{margin:0;background:#e9e6f5!important;color:#000!important;font-size:14px}
+.win{max-width:520px;margin:auto;background:#f4f2fb!important;color:#000!important;min-height:100vh;border-left:1px solid #8a7a99;border-right:1px solid #8a7a99}
+.title{background:linear-gradient(#8a2be2,#4b0082);color:#fff;padding:7px 10px;font-weight:bold;display:flex;justify-content:space-between}
+.menu{padding:6px 10px;border-bottom:1px solid #c9c2dd;display:flex;gap:18px;background:#f4f2fb}
+.logoArea{text-align:center;padding:22px 10px 8px}
+.bubble{display:inline-block;background:#6a0099;color:#fff;font-size:54px;font-weight:bold;font-style:italic;padding:6px 26px;border-radius:48% 52% 52% 48%/58% 58% 42% 42%;position:relative}
+.face{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfd8e3 55%,#8fa3b8);border:2px solid #7a8a99;margin:-12px auto 4px;position:relative}
+.face:before,.face:after{content:"";position:absolute;top:24px;width:8px;height:12px;background:#234;border-radius:50%}.face:before{left:20px}.face:after{right:20px}
+.face i{position:absolute;left:22px;right:22px;bottom:16px;height:16px;border-bottom:4px solid #234;border-radius:50%}
+.word{font-size:24px;font-weight:bold;letter-spacing:1px;color:#4b0082}.word b{color:#6a0099}
+.form{padding:14px 42px}.form label{font-weight:bold;display:block;margin-top:12px}
+input[type=text],input:not([type]),input[type=password]{width:100%;padding:7px;border:1px solid #7a7a8a;background:#fff;font-size:16px}
+.check{display:block;margin:9px 0}.check input{width:auto}
+.signin{display:block;margin:16px auto 6px;padding:8px 42px;background:linear-gradient(#fff,#d9c8f2);border:1px solid #6a0099;border-radius:4px;font-size:16px;font-weight:bold;color:#4b0082}
+.links{text-align:center;padding:14px}.links a{color:#00c;display:block;margin:8px}
+.lang{text-align:center;color:#555}.hidden{display:none}
+.meBar{display:flex;gap:10px;padding:10px;background:linear-gradient(#fff,#e6ddf2);border-bottom:1px solid #c9c2dd;align-items:center}
+.avatar{width:52px;height:52px;border-radius:6px;background:radial-gradient(circle at 35% 30%,#fff9a8,#ffd91a);border:1px solid #b97d00;display:flex;align-items:center;justify-content:center;font-weight:bold;font-style:italic;color:#6a0099;font-size:24px}
+select{padding:5px}.search{margin:8px}.search input{width:100%;padding:7px;border:1px solid #999}
+.group{background:#e6ddf2;padding:6px 10px;font-weight:bold;border-top:1px solid #c9c2dd;border-bottom:1px solid #c9c2dd}
+.friend{padding:9px 12px;display:flex;gap:9px;align-items:center;background:#fff;border-bottom:1px dotted #bbb}
+.dot{width:11px;height:11px;border-radius:50%;background:#2ecc40}.off{background:#aaa}.busy{background:#e74c3c}
+.toolbar{display:flex;gap:6px;padding:7px;background:#ece9f7;border-bottom:1px solid #c9c2dd;overflow:auto}
+.tool{flex:none;background:linear-gradient(#fff,#ddd0ee);border:1px solid #8a7a99;border-radius:4px;padding:5px 9px;font-size:11px;text-align:center}
+#msgs{height:52vh;overflow:auto;background:#fff;padding:12px;border-top:1px solid #999;border-bottom:1px solid #999}
+.me{color:#00a;font-weight:bold}.them{color:#c00;font-weight:bold}.buzz{color:red;font-weight:bold;text-align:center;font-size:22px}
+.row{display:flex;gap:7px;padding:9px}.row input{flex:1;padding:9px;border:1px solid #888}.row button{padding:0 16px;background:linear-gradient(#fff,#d9c8f2);border:1px solid #6a0099;font-weight:bold}
+.emos{padding:0 9px 9px;font-size:21px;display:flex;gap:12px}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(6px,-4px)}75%{transform:translate(-6px,4px)}}.shaking{animation:shake .12s 8}
+</style></head><body><div class="win">
+<div class="title"><span>BUZZ! MESSENGER</span><span>— ▢ ✕</span></div>
+<div class="menu"><span>Messenger</span><span>Contacts</span><span>Actions</span><span>Help</span></div>
+
+<section id="login">
+<div class="logoArea"><div class="bubble">B!</div><div class="face"><i></i></div><div class="word">BUZZ! <b>MESSENGER</b></div></div>
+<div class="form">
+<label>Buzz ID:</label><input id="uid">
+<label>Password:</label><input id="pass" type="password">
+<label class="check"><input type="checkbox" checked> Remember my ID &amp; password</label>
+<label class="check"><input type="checkbox"> Sign in automatically</label>
+<label class="check"><input type="checkbox" id="invisible"> Sign in as invisible to everyone</label>
+<button class="signin" id="signInBtn">Sign In</button>
+<p id="err" style="color:red;text-align:center"></p></div>
+<div class="lang">English (U.S.) ▾</div>
+<div class="links"><a href="#" id="goSignup">Get a new Buzz ID...</a><a href="#">Forgot your password?</a></div>
+</section>
+
+<section id="signup" class="hidden">
+<div class="logoArea"><div class="bubble">B!</div><div class="word">Get a new Buzz ID</div></div>
+<div class="form"><label>Buzz ID:</label><input id="newId"><label>Display name:</label><input id="newName">
+<label>Password:</label><input id="newPass" type="password">
+<button class="signin" id="signUpBtn">Create My Buzz ID</button><p id="err2" style="color:red"></p></div>
+<div class="links"><a href="#" id="goLogin">Back to Sign In</a></div></section>
+
+<section id="friends" class="hidden">
+<div class="meBar"><div class="avatar">B!</div><div style="flex:1"><b id="meName"></b><br><small id="meStatus"></small><br>
+<select id="status"><option>Available</option><option>Busy</option><option>Away</option><option>Invisible</option></select></div></div>
+<div class="search"><input id="statusMsg" placeholder="What are you doing?"></div>
+<div class="toolbar"><button class="tool">➕<br>Add</button><button class="tool">💬<br>IM</button><button class="tool">📞<br>Call</button><button class="tool">👥<br>Rooms</button><button class="tool">🎮<br>Games</button><button class="tool" id="signOutBtn">⏻<br>Sign Out</button></div>
+<div class="group">▼ Friends</div><div id="list"><div class="friend">Loading...</div></div>
+</section>
+
+<section id="chat" class="hidden">
+<div class="meBar"><button id="backBtn">◀</button><div class="avatar">😊</div><b id="chatName"></b></div>
+<div class="toolbar"><button class="tool">📹<br>Video</button><button class="tool">🎤<br>Voice</button><button class="tool">🖼️<br>Photos</button><button class="tool">🎨<br>IMVironment</button><button class="tool">🎲<br>Activities</button></div>
+<div id="msgs"></div>
+<div class="emos"><span>😊</span><span>😄</span><span>😉</span><span>😛</span><span>😢</span><span>😡</span><span>❤️</span></div>
+<div class="row"><button id="buzzBtn">BUZZ!!</button><input id="text" placeholder="Type a message..."><button id="sendBtn">Send</button></div>
+</section>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,collection,onSnapshot,addDoc,query,where,serverTimestamp,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBSt3X5g4qLuFSX9-mNOEjWjV3Sc20MbB4",authDomain:"buzz-messenger-2.firebaseapp.com",projectId:"buzz-messenger-2",storageBucket:"buzz-messenger-2.firebasestorage.app",messagingSenderId:"894574952842",appId:"1:894574952842:web:2c88ad27eae1418e700873",measurementId:"G-BMHSNTVSZM"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let me=null,myId='',peer=null,unsubMsgs=null;
+const $=id=>document.getElementById(id);
+const show=id=>['login','signup','friends','chat'].forEach(x=>$(x).classList.toggle('hidden',x!==id));
+const email=id=>id.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')+'@buzzmessenger.app';
+$('goSignup').onclick=e=>{e.preventDefault();show('signup')};$('goLogin').onclick=e=>{e.preventDefault();show('login')};
+$('signUpBtn').onclick=async()=>{try{let id=$('newId').value.trim().toLowerCase();if(!id)throw Error('Enter Buzz ID');
+let c=await createUserWithEmailAndPassword(auth,email(id),$('newPass').value);
+await setDoc(doc(db,'users',c.user.uid),{buzzId:id,displayName:$('newName').value||id,status:'Available',statusMsg:'',online:true});
+}catch(e){$('err2').textContent=e.message}};
+$('signInBtn').onclick=async()=>{try{await signInWithEmailAndPassword(auth,email($('uid').value),$('pass').value)}catch(e){$('err').textContent=e.message}};
+$('signOutBtn').onclick=async()=>{if(me)await updateDoc(doc(db,'users',me.uid),{online:false});await signOut(auth)};
+async function saveStatus(){if(!me)return;let s=$('invisible').checked?'Invisible':$('status').value;
+$('meStatus').textContent=s+($('statusMsg').value?' - '+$('statusMsg').value:'');
+await updateDoc(doc(db,'users',me.uid),{status:s,statusMsg:$('statusMsg').value,online:s!=='Invisible'})}
+$('status').onchange=saveStatus;$('statusMsg').onchange=saveStatus;
+onAuthStateChanged(auth,user=>{me=user;if(!user){show('login');return}
+onSnapshot(doc(db,'users',user.uid),s=>{if(s.exists()){myId=s.data().buzzId;$('meName').textContent=s.data().displayName+' ('+myId+')';saveStatus()}});
+show('friends');
+onSnapshot(collection(db,'users'),snap=>{let html='';snap.forEach(d=>{if(d.id===user.uid)return;let u=d.data();
+let cls=u.online?(u.status==='Busy'?'dot busy':'dot'):'dot off';
+html+=`<div class="friend" data-uid="${d.id}" data-name="${u.displayName}"><span class="${cls}"></span><div><b>${u.displayName}</b> (${u.buzzId})<br><i>${u.online?u.status:'Offline'} ${u.statusMsg||''}</i></div></div>`});
+$('list').innerHTML=html||'<div class="friend">No other users yet. Ask a friend to create a Buzz ID!</div>';
+document.querySelectorAll('.friend[data-uid]').forEach(el=>el.onclick=()=>openChat(el.dataset.uid,el.dataset.name))})});
+function chatId(){return [me.uid,peer].sort().join('_')}
+function openChat(uid,name){peer=uid;$('chatName').textContent=name;show('chat');if(unsubMsgs)unsubMsgs();
+unsubMsgs=onSnapshot(query(collection(db,'messages'),where('chatId','==',chatId())),snap=>{
+let arr=[];snap.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
+$('msgs').innerHTML=arr.map(m=>m.type==='buzz'?'<p class="buzz">BUZZ!!!</p>':`<p><span class="${m.from===me.uid?'me':'them'}">${m.fromId}:</span> ${m.text}</p>`).join('');
+$('msgs').scrollTop=99999;let last=arr[arr.length-1];if(last&&last.type==='buzz'&&last.from!==me.uid){document.body.classList.add('shaking');if(navigator.vibrate)navigator.vibrate(300);setTimeout(()=>document.body.classList.remove('shaking'),1000)}})}
+async function sendMsg(type){let t=$('text').value.trim();if(type==='text'&&!t)return;
+await addDoc(collection(db,'messages'),{chatId:chatId(),from:me.uid,to:peer,fromId:myId,text:t,type,createdAt:serverTimestamp()});$('text').value=''}
+$('sendBtn').onclick=()=>sendMsg('text');$('buzzBtn').onclick=()=>sendMsg('buzz');
+$('text').onkeydown=e=>{if(e.key==='Enter')sendMsg('text')};$('backBtn').onclick=()=>show('friends');
+document.querySelectorAll('.emos span').forEach(e=>e.onclick=()=>{document.getElementById('text').value+=e.textContent});
+</script></body></html></body></html>
