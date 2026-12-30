@@ -14,10 +14,16 @@ jobs:
           java-version: '17'
       - name: Prepare www
         run: |
-          mkdir -p www
-          cp buzz-light.html www/index.html
+          mkdir -p www resources
+          cp buzz-connect.html www/index.html
+          cp icon.png resources/icon.png
       - run: npm install
+      - run: npm install @capacitor/assets
       - run: npx cap add android
+      - run: npx capacitor-assets generate --android
+      - name: Camera and Mic permissions
+        run: |
+          sed -i 's#</manifest>#<uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/></manifest>#' android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
       - name: Build APK
         run: cd android && ./gradlew assembleDebug
