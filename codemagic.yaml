@@ -12,7 +12,7 @@ workflows:
       - name: Create app
         script: |
           cordova create app com.buzz.messenger "Buzz Messenger"
-          cp buzz-connect.html app/www/index.html
+          cp buzz-v3.html app/www/index.html
           cp icon.png app/icon.png
           cd app
           python3 -c "import pathlib; p=pathlib.Path('config.xml'); s=p.read_text(); s=s.replace('</widget>', '<icon src=\"icon.png\" /></widget>'); p.write_text(s)"
