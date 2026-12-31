@@ -27,8 +27,8 @@ workflows:
         script: npx cap sync android
       - name: Fix package name
         script: |
-          perl -i -pe 's/com\.buzzmessenger\.app/com.buzz.messenger/g' android/app/build.gradle
-          grep -n applicationId android/app/build.gradle
+          grep -rl 'com.buzzmessenger.app' android/app/src android/app/build.gradle 2>/dev/null | xargs -r sed -i 's/com.buzzmessenger.app/com.buzz.messenger/g'
+          grep -rn 'com.buzz' android/app/build.gradle
       - name: Build APK
         script: |
           cd android
