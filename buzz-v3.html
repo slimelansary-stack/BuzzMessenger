@@ -25,7 +25,7 @@ select{padding:5px}.search{margin:8px}.search input{width:100%;padding:7px;borde
 .toolbar{display:flex;gap:6px;padding:7px;background:#ece9f7;border-bottom:1px solid #c9c2dd;overflow:auto}
 .tool{flex:none;background:linear-gradient(#fff,#ddd0ee);border:1px solid #8a7a99;border-radius:4px;padding:5px 9px;font-size:11px;text-align:center}
 #msgs{height:52vh;overflow:auto;background:#fff;padding:12px;border-top:1px solid #999;border-bottom:1px solid #999}
-.me{color:#00a;font-weight:bold}.them{color:#c00;font-weight:bold}.buzz{color:red;font-weight:bold;font-size:18px}
+.me{color:#00a;font-weight:bold}.them{color:#c00;font-weight:bold}.buzz{color:red;font-weight:bold;text-align:center;font-size:22px}
 .row{display:flex;gap:7px;padding:9px}.row input{flex:1;padding:9px;border:1px solid #888}.row button{padding:0 16px;background:linear-gradient(#fff,#d9c8f2);border:1px solid #6a0099;font-weight:bold}
 .emos{padding:0 9px 9px;font-size:21px;display:flex;gap:12px}
 @keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(6px,-4px)}75%{transform:translate(-6px,4px)}}.shaking{animation:shake .12s 8}
@@ -52,14 +52,6 @@ select{padding:5px}.search{margin:8px}.search input{width:100%;padding:7px;borde
 @keyframes bounce{50%{transform:translateY(-14px) rotate(-6deg)}}
 .connectText{color:#4b0082;font-weight:bold;font-style:italic;text-align:center;font-size:17px;margin:16px 8px}
 .searchBar{display:flex;gap:7px;padding:10px;border-top:1px solid #c9c2dd;margin-top:120px}.searchBar input{flex:1;padding:7px;border:1px solid #999}
-.avatar{cursor:pointer;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
-.fphoto{width:42px;height:42px;border-radius:6px;object-fit:cover;border:1px solid #999}
-body{--c1:#8a2be2;--c2:#4b0082;--c3:#6a0099;--bg:#e9e6f5}
-.title,.chatTitle{background:linear-gradient(var(--c1),var(--c2))!important}
-.bubble{background:var(--c3)!important}.word{color:var(--c2)!important}.word b{color:var(--c3)!important}
-body{background:var(--bg)!important}.tabs{background:var(--bg)!important}.group{background:var(--bg)!important}
-.signin{border-color:var(--c3)!important;color:var(--c2)!important}
-.themeBtn{width:64px;height:64px;border-radius:10px;border:2px solid #fff;box-shadow:0 0 0 1px #999;margin:8px;color:#fff;font-weight:bold}
 </style></head><body><div class="win">
 <div class="title"><span>BUZZ! MESSENGER</span><span>— ▢ ✕</span></div>
 <div class="menu"><span data-m="m1">Messenger ▾</span><span data-m="m2">Contacts ▾</span><span data-m="m3">Actions ▾</span><span data-m="m4">Help ▾</span>
@@ -95,10 +87,10 @@ body{background:var(--bg)!important}.tabs{background:var(--bg)!important}.group{
 <div class="links"><a href="#" id="goLogin">Back to Sign In</a></div></section>
 
 <section id="friends" class="hidden">
-<div class="meBar"><div class="avatar" id="myAvatar" title="Tap to change photo">B!</div><input type="file" id="photoIn" accept="image/*" class="hidden"><div style="flex:1"><b id="meName"></b><br><small id="meStatus"></small><br>
+<div class="meBar"><div class="avatar">B!</div><div style="flex:1"><b id="meName"></b><br><small id="meStatus"></small><br>
 <select id="status"><option>Available</option><option>Busy</option><option>Away</option><option>Invisible</option></select></div></div>
 <div class="search"><input id="statusMsg" placeholder="What are you doing?"></div>
-<div class="toolbar"><button class="tool" id="tbAdd">➕<br>Add</button><button class="tool" id="tbIM">💬<br>IM</button><button class="tool" id="tbCall">📞<br>Call</button><button class="tool" id="tbRooms">👥<br>Rooms</button><button class="tool" id="tbGames">🎮<br>Games</button><button class="tool" id="tbTheme">🎨<br>Theme</button><button class="tool" id="signOutBtn">⏻<br>Sign Out</button></div>
+<div class="toolbar"><button class="tool" id="tbAdd">➕<br>Add</button><button class="tool" id="tbIM">💬<br>IM</button><button class="tool" id="tbCall">📞<br>Call</button><button class="tool" id="tbRooms">👥<br>Rooms</button><button class="tool" id="tbGames">🎮<br>Games</button><button class="tool" id="signOutBtn">⏻<br>Sign Out</button></div>
 <div class="tabs"><div class="on" data-a="friends">Friends</div><div data-a="rooms">Chat Rooms</div><div data-a="social">Buzz Social</div></div><div class="group">▼ Friends</div><div id="list"><div class="friend">Loading...</div></div>
 </section>
 
@@ -118,16 +110,13 @@ body{background:var(--bg)!important}.tabs{background:var(--bg)!important}.group{
 <video id="localV" autoplay muted playsinline style="width:110px;height:150px;background:#222;object-fit:cover;position:absolute;right:14px;top:120px;border:2px solid #fff"></video>
 <div class="row"><button id="muteBtn">🎤 Mute</button><button id="camBtn">📹 Camera</button><button id="endBtn" style="background:#c00;color:#fff">End Call</button></div></section>
 </div>
-<script>
-(function(){var g=id=>document.getElementById(id);var sh=id=>['login','signup','connecting','friends','chat','page','call'].forEach(x=>g(x).classList.toggle('hidden',x!==id));g('goSignup').onclick=e=>{e.preventDefault();sh('signup')};g('goLogin').onclick=e=>{e.preventDefault();sh('login')};})();
-</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {initializeAuth,inMemoryPersistence,getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,setDoc,collection,onSnapshot,addDoc,query,where,serverTimestamp,updateDoc,arrayUnion,arrayRemove} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,setDoc,collection,onSnapshot,addDoc,query,where,serverTimestamp,updateDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig={apiKey:"AIzaSyBSt3X5g4qLuFSX9-mNOEjWjV3Sc20MbB4",authDomain:"buzz-messenger-2.firebaseapp.com",projectId:"buzz-messenger-2",storageBucket:"buzz-messenger-2.firebasestorage.app",messagingSenderId:"894574952842",appId:"1:894574952842:web:2c88ad27eae1418e700873",measurementId:"G-BMHSNTVSZM"};
 const app=initializeApp(firebaseConfig),auth=initializeAuth(app,{persistence:inMemoryPersistence}),db=getFirestore(app);
-let me=null,myId='',peer=null,unsubMsgs=null,myData={},allUsers={};
+let me=null,myId='',peer=null,unsubMsgs=null;
 let AC=null;document.addEventListener('click',()=>{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()},{once:false});
 function tone(f,t=0,d=.15,type='sine',v=.25){if(!AC)return;let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
 g.gain.setValueAtTime(v,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t+d);
@@ -164,31 +153,23 @@ $('meStatus').textContent=s+($('statusMsg').value?' - '+$('statusMsg').value:'')
 await updateDoc(doc(db,'users',me.uid),{status:s,statusMsg:$('statusMsg').value,online:s!=='Invisible'})}
 $('status').onchange=saveStatus;$('statusMsg').onchange=saveStatus;
 onAuthStateChanged(auth,user=>{me=user;if(!user){show('login');return}
-onSnapshot(doc(db,'users',user.uid),s=>{if(s.exists()){myData=s.data();if(!myData.friends)updateDoc(doc(db,'users',user.uid),{friends:[],requestsIn:[],requestsOut:[]});renderList();if(myData.photo)$('myAvatar').innerHTML='<img src="'+myData.photo+'">';if(myData.theme)applyTheme(myData.theme);myId=s.data().buzzId;$('meName').textContent=s.data().displayName+' ('+myId+')';saveStatus()}});
+onSnapshot(doc(db,'users',user.uid),s=>{if(s.exists()){myId=s.data().buzzId;$('meName').textContent=s.data().displayName+' ('+myId+')';saveStatus()}});
 if($('connecting').classList.contains('hidden'))show('friends');sndDoorOpen();
-onSnapshot(collection(db,'users'),snap=>{allUsers={};snap.forEach(d=>allUsers[d.id]=d.data());
+onSnapshot(collection(db,'users'),snap=>{let html='';snap.forEach(d=>{if(d.id===user.uid)return;let u=d.data();
+let cls=u.online?(u.status==='Busy'?'dot busy':'dot'):'dot off';
+html+=`<div class="friend" data-uid="${d.id}" data-name="${u.displayName}"><span class="${cls}"></span><div><b>${u.displayName}</b> (${u.buzzId})<br><i>${u.online?u.status:'Offline'} ${u.statusMsg||''}${u.nowPlaying?'<br>♪ '+u.nowPlaying:''}</i></div></div>`});
 snap.forEach(d=>{if(d.id===user.uid)return;let on=!!d.data().online;
-if(!firstUsers&&prevOnline[d.id]!==undefined&&prevOnline[d.id]!==on&&(myData.friends||[]).includes(d.id)){if(on){sndDoorOpen();toast(d.data().displayName,'has signed in.')}else{sndDoorClose();toast(d.data().displayName,'has signed out.')}}
-prevOnline[d.id]=on});firstUsers=false;renderList()})});
-function renderList(){if(!me)return;let fr=myData.friends||[],rq=myData.requestsIn||[];let html='';
-rq.forEach(uid=>{let u=allUsers[uid];if(!u)return;html+=`<div class="friend"><div style="flex:1"><b>${u.displayName}</b> (${u.buzzId})<br><i>wants to add you</i></div><button data-acc="${uid}" style="padding:6px 12px;font-weight:bold">Accept</button><button data-dec="${uid}" style="padding:6px 12px">Decline</button></div>`});
-fr.forEach(uid=>{let u=allUsers[uid];if(!u)return;let cls=u.online?(u.status==='Busy'?'dot busy':'dot'):'dot off';
-html+=`<div class="friend" data-uid="${uid}" data-name="${u.displayName}">${u.photo?`<img class="fphoto" src="${u.photo}">`:``}<span class="${cls}"></span><div><b>${u.displayName}</b> (${u.buzzId})<br><i>${u.online?u.status:'Offline'} ${u.statusMsg||''}${u.nowPlaying?'<br>♪ '+u.nowPlaying:''}</i></div></div>`});
-$('list').innerHTML=html||'<div class="friend">No friends yet. Tap Add and enter a Buzz ID!</div>';
-document.querySelectorAll('.friend[data-uid]').forEach(el=>el.onclick=()=>openChat(el.dataset.uid,el.dataset.name));
-document.querySelectorAll('[data-acc]').forEach(b=>b.onclick=async()=>{let uid=b.dataset.acc;
-await updateDoc(doc(db,'users',me.uid),{friends:arrayUnion(uid),requestsIn:arrayRemove(uid)});
-await updateDoc(doc(db,'users',uid),{friends:arrayUnion(me.uid),requestsOut:arrayRemove(me.uid)});sndMail()});
-document.querySelectorAll('[data-dec]').forEach(b=>b.onclick=async()=>{let uid=b.dataset.dec;
-await updateDoc(doc(db,'users',me.uid),{requestsIn:arrayRemove(uid)});
-await updateDoc(doc(db,'users',uid),{requestsOut:arrayRemove(me.uid)})})}
+if(!firstUsers&&prevOnline[d.id]!==undefined&&prevOnline[d.id]!==on){if(on){sndDoorOpen();toast(d.data().displayName,'has signed in.')}else{sndDoorClose();toast(d.data().displayName,'has signed out.')}}
+prevOnline[d.id]=on});firstUsers=false;
+$('list').innerHTML=html||'<div class="friend">No other users yet. Ask a friend to create a Buzz ID!</div>';
+document.querySelectorAll('.friend[data-uid]').forEach(el=>el.onclick=()=>openChat(el.dataset.uid,el.dataset.name))})});
 function chatId(){return peer.startsWith('room_')?peer:[me.uid,peer].sort().join('_')}
 function openChat(uid,name){peer=uid;prevMsgCount=0;$('chatName').textContent=name;show('chat');if(unsubMsgs)unsubMsgs();
 onSnapshot(doc(db,'calls',chatId()),snap=>{let d=snap.data();if(d&&d.from!==me.uid&&!d.answer&&Date.now()-d.at<60000){if(confirm((d.video?'Video':'Voice')+' call from '+name+'. Answer?'))answerCall(d)}});
 onSnapshot(doc(db,'users',uid),snap=>{let u=snap.data();if(u&&u.nowPlaying){$('nowPlaying').textContent='♪ Listening to: '+u.nowPlaying;$('nowPlaying').classList.remove('hidden')}else $('nowPlaying').classList.add('hidden')});
 unsubMsgs=onSnapshot(query(collection(db,'messages'),where('chatId','==',chatId())),snap=>{
 let arr=[];snap.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0));
-$('msgs').innerHTML=arr.map(m=>m.type==='buzz'?`<p><span class="${m.from===me.uid?'me':'them'}">${m.fromId}:</span> <span class="buzz">BUZZ!!!</span></p>`:`<p><span class="${m.from===me.uid?'me':'them'}">${m.fromId}:</span> ${m.text||''}${m.file?fileHtml(m):''}</p>`).join('');
+$('msgs').innerHTML=arr.map(m=>m.type==='buzz'?'<p class="buzz">BUZZ!!!</p>':`<p><span class="${m.from===me.uid?'me':'them'}">${m.fromId}:</span> ${m.text||''}${m.file?fileHtml(m):''}</p>`).join('');
 $('msgs').scrollTop=99999;let last=arr[arr.length-1];
 if(arr.length>prevMsgCount&&last&&last.from!==me.uid){last.type==='buzz'?sndBuzz():sndMsg()}
 prevMsgCount=arr.length;if(last&&last.type==='buzz'&&last.from!==me.uid){document.body.classList.add('shaking');if(navigator.vibrate)navigator.vibrate(300);setTimeout(()=>document.body.classList.remove('shaking'),1000)}})}
@@ -301,29 +282,11 @@ $('addErr').style.color='#6a0099';$('addErr').textContent='Searching...';
 let found=null;let snap=await new Promise(res=>{let un=onSnapshot(collection(db,'users'),q=>{un();res(q)})});
 snap.forEach(d=>{if(d.data().buzzId===id)found={uid:d.id,...d.data()}});
 if(!found){$('addErr').style.color='red';$('addErr').textContent='Sorry, '+id+' was not found. Check the Buzz ID.';return}
-if(found.uid===me.uid){$('addErr').style.color='red';$('addErr').textContent='That is your own Buzz ID.';return}
-if((myData.friends||[]).includes(found.uid)){$('addErr').style.color='red';$('addErr').textContent=id+' is already your friend.';return}
-if((myData.requestsOut||[]).includes(found.uid)){$('addErr').style.color='red';$('addErr').textContent='Request already sent to '+id+'.';return}
-await updateDoc(doc(db,'users',found.uid),{requestsIn:arrayUnion(me.uid)});
-await updateDoc(doc(db,'users',me.uid),{requestsOut:arrayUnion(found.uid)});
+await setDoc(doc(db,'users',me.uid,'contacts',found.uid),{buzzId:id,displayName:found.displayName,group:$('addGroup').value});
 page('Add a Contact',`<div style="padding:26px;text-align:center"><div style="font-size:52px">😊</div><h3>Step 2 of 2</h3>
-<p>Your request has been sent to <b>${found.displayName} (${id})</b>.<br>They will appear in your list when they accept.</p>
+<p><b>${found.displayName} (${id})</b> has been added to your <b>${$('addGroup')? 'Friends':''}</b> group.</p>
 <button class="signin" id="addDone">Finish</button></div>`);
 $('addDone').onclick=()=>show('friends')}}
-
-// profile photo + themes
-const THEMES={Purple:['#8a2be2','#4b0082','#6a0099','#e9e6f5'],Blue:['#2b7de2','#003a82','#0055aa','#e2edf9'],Pink:['#e22b9d','#82004b','#aa0066','#f9e2f1'],Green:['#2ba84a','#0b5a24','#128a3a','#e2f5e8'],Orange:['#e07b1f','#8a3d00','#c25e00','#fbeedd'],Red:['#d92b2b','#7a0000','#b30000','#f9e4e4'],Teal:['#1299a8','#04555e','#07707c','#e0f4f6'],Dark:['#444','#111','#222','#d8d8d8']};
-function applyTheme(n){let t=THEMES[n];if(!t)return;let b=document.body.style;b.setProperty('--c1',t[0]);b.setProperty('--c2',t[1]);b.setProperty('--c3',t[2]);b.setProperty('--bg',t[3]);localStorage.buzzTheme=n}
-applyTheme(localStorage.buzzTheme||'Purple');
-$('tbTheme').onclick=()=>{page('Change Theme','<div style="padding:20px;text-align:center"><h3>Choose a color</h3>'+Object.keys(THEMES).map(n=>`<button class="themeBtn" data-th="${n}" style="background:linear-gradient(${THEMES[n][0]},${THEMES[n][1]})">${n}</button>`).join('')+'</div>');
-document.querySelectorAll('[data-th]').forEach(b=>b.onclick=async()=>{applyTheme(b.dataset.th);if(me)await updateDoc(doc(db,'users',me.uid),{theme:b.dataset.th});show('friends')})};
-$('myAvatar').onclick=()=>$('photoIn').click();
-$('photoIn').onchange=()=>{let f=$('photoIn').files[0];if(!f||!me)return;let img=new Image();
-img.onload=async()=>{let c=document.createElement('canvas');c.width=c.height=160;let x=c.getContext('2d');
-let m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,160,160);
-let url=c.toDataURL('image/jpeg',.82);$('myAvatar').innerHTML='<img src="'+url+'">';
-await updateDoc(doc(db,'users',me.uid),{photo:url});toast('Profile','photo updated.')};
-img.src=URL.createObjectURL(f)};
 // call errors visible
 let _start=startCall;
 startCall=async v=>{try{await _start(v)}catch(e){alert('Camera/Mic error: '+e.message+'\n\nCalls need the APK or a secure https page.');show('chat')}};
