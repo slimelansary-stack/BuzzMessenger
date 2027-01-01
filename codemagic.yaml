@@ -10,7 +10,7 @@ workflows:
       - name: Prepare www
         script: |
           mkdir -p www resources
-          cp buzz-v17.html www/index.html
+          cp buzz-v18.html www/index.html
           cp icon.png resources/icon.png
       - name: Install
         script: |
