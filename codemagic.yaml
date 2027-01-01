@@ -10,7 +10,7 @@ workflows:
       - name: Prepare www
         script: |
           mkdir -p www resources
-          cp buzz-connect.html www/index.html
+          cp buzz-v13.html www/index.html
           cp icon.png resources/icon.png
       - name: Install
         script: |
@@ -20,15 +20,15 @@ workflows:
         script: |
           npx cap add android
           npx capacitor-assets generate --android
+      - name: Fix package name
+        script: |
+          perl -i -pe 's/applicationId "com\.buzz\.messenger"/applicationId "com.buzzmessenger.app"/' android/app/build.gradle
+          grep -n applicationId android/app/build.gradle
       - name: Camera and Mic permissions
         script: |
           perl -i -pe 's#</manifest>#<uses-permission android:name="android.permission.CAMERA"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/></manifest>#' android/app/src/main/AndroidManifest.xml
       - name: Sync
         script: npx cap sync android
-      - name: Fix package name
-        script: |
-          perl -i -pe 's/applicationId "com\.buzz\.messenger"/applicationId "com.buzzmessenger.app"/' android/app/build.gradle
-          grep -rn 'com.buzz' android/app/build.gradle
       - name: Build APK
         script: |
           cd android
