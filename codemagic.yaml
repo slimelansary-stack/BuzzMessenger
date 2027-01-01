@@ -20,9 +20,11 @@ workflows:
         script: |
           npx cap add android
           npx capacitor-assets generate --android
-      - name: Fix package name
+      - name: Fix package name and version
         script: |
           perl -i -pe 's/applicationId "com\.buzz\.messenger"/applicationId "com.buzzmessenger.app"/' android/app/build.gradle
+          perl -i -pe 's/versionCode 1/versionCode 2/' android/app/build.gradle
+          perl -i -pe 's/versionName "1.0"/versionName "1.1"/' android/app/build.gradle
           grep -n applicationId android/app/build.gradle
       - name: Camera and Mic permissions
         script: |
