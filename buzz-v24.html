@@ -53,7 +53,7 @@ select{padding:5px}.search{margin:8px}.search input{width:100%;padding:7px;borde
 .connectText{color:#4b0082;font-weight:bold;font-style:italic;text-align:center;font-size:17px;margin:16px 8px}
 .searchBar{display:flex;gap:7px;padding:10px;border-top:1px solid #c9c2dd;margin-top:120px}.searchBar input{flex:1;padding:7px;border:1px solid #999}
 .chatTools{display:flex;flex-wrap:wrap}.chatTools button{flex:1 1 21%;font-size:12px;padding:4px 0}.chatMenu span{cursor:pointer}</style></head><body><div class="win">
-<div class="title"><span>BUZZ! MESSENGER v16</span><span>— ▢ ✕</span></div>
+<div class="title"><span>BUZZ! MESSENGER v24</span><span>— ▢ ✕</span></div>
 <div class="menu"><span data-m="m1">Messenger ▾</span><span data-m="m2">Contacts ▾</span><span data-m="m3">Actions ▾</span><span data-m="m4">Help ▾</span>
 <div class="drop hidden" id="m1" style="left:4px"><div data-a="status">My Status</div><div data-a="social">Buzz Social</div><div data-a="prefs">Preferences...</div><div data-a="signout">Sign Out</div></div>
 <div class="drop hidden" id="m2" style="left:110px"><div data-a="add">Add a Contact...</div><div data-a="im">Send an Instant Message...</div><div data-a="friends">View Friends</div></div>
@@ -590,7 +590,7 @@ let arr=[];snap.forEach(d=>arr.push(d.data()));arr.sort((a,b)=>(a.createdAt?.sec
 if(arr.length>=($('msgs').querySelectorAll('p').length))$('msgs').innerHTML=arr.map(m=>m.type==='buzz'?`<p class="buzz">${m.fromId||''}: BUZZ!!!</p>`:`<p><span class="${m.from===me.uid?'me':'them'}">${m.fromId}:</span> ${m.text||''}${m.file?fileHtml(m):''}</p>`).join('');
 try{if($('msgs').innerHTML)localStorage['buzzChat_'+peer]=$('msgs').innerHTML}catch(e){}$('msgs').scrollTop=99999;let last=arr[arr.length-1];let isNew=arr.length>prevMsgCount&&prevMsgCount>0;
 if(arr.length>prevMsgCount&&last&&last.from!==me.uid){last.type==='buzz'?sndBuzz():sndMsg()}
-prevMsgCount=arr.length;if(isNew&&last&&last.type==='buzz'&&last.from!==me.uid){let w=document.querySelector('.win');w.classList.remove('shaking');void w.offsetWidth;w.classList.add('shaking');if(navigator.vibrate)navigator.vibrate([200,80,200,80,200]);setTimeout(()=>w.classList.remove('shaking'),1400)}}},e=>{alert('مشكلة في استقبال الرسايل: '+e.message)})}
+prevMsgCount=arr.length;if(isNew&&last&&last.type==='buzz'&&last.from!==me.uid){let w=document.querySelector('.win');w.classList.remove('shaking');void w.offsetWidth;w.classList.add('shaking');if(navigator.vibrate)navigator.vibrate([200,80,200,80,200]);setTimeout(()=>w.classList.remove('shaking'),1400)}},e=>{alert('مشكلة في استقبال الرسايل: '+e.message)})}
 async function sendMsg(type){let t=$('text').value.trim();if(type==='text'&&!t)return;
 let box=$('msgs');box.innerHTML+=type==='buzz'?`<p class="buzz">${myId}: BUZZ!!!</p>`:`<p><span class="me">${myId}:</span> ${t}</p>`;box.scrollTop=99999;try{localStorage['buzzChat_'+peer]=box.innerHTML}catch(e){}$('text').value='';
 try{await addDoc(collection(db,'messages'),{chatId:chatId(),from:me.uid,to:peer,fromId:myId,text:t,type,createdAt:serverTimestamp()})}catch(e){alert('Message error: '+e.message)}}
